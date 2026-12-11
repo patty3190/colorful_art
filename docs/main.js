@@ -265,8 +265,8 @@ document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
 /* lightbox */
 const lb = document.querySelector(".lightbox");
 document.querySelectorAll(".work").forEach((w) => w.addEventListener("click", () => {
-  const cv = w.querySelector("canvas"); paint(cv);
-  lb.querySelector("img").src = cv.toDataURL("image/jpeg", 0.92);
+  const im = w.querySelector("img");
+  lb.querySelector("img").src = im.currentSrc || im.src;
   const cap = w.querySelector("figcaption");
   lb.querySelector(".lightbox-cap").textContent = `${cap.querySelector("b").textContent}　${cap.querySelector("span").textContent}`;
   lb.hidden = false;

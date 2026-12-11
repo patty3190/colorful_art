@@ -412,3 +412,11 @@ html[lang="en"] .art-title, html[lang="en"] .classes .big.art-title { font-famil
   background-size: 100% .5em; background-repeat: no-repeat; background-position: 0 88%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .08em; }
 .works .art-title { position: relative; z-index: 0; }
+
+/* artworks: hang like real pieces — no cartoon outline */
+.work img, .work canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 0; border-radius: 2px; box-shadow: 0 2px 3px rgba(5,15,50,.35), 0 22px 40px -18px rgba(5,15,50,.65); }
+.work:hover canvas { transform: translateY(-4px); }
+.work.tall img { aspect-ratio: 3 / 4; }
+.work img { transition: transform .3s; }
+.work:hover img { transform: translateY(-4px); }
+.lightbox img { border: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
