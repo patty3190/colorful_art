@@ -355,3 +355,39 @@ html[lang="en"] .slot em { font-style: italic; }
 html[lang="en"] .slot small { font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: 0; }
 .week td { height: 72px; }
 @media (max-width: 600px) { .slot span { height: 64px; } .week td { height: 64px; } .slot small { font-size: 11px; letter-spacing: .02em; } }
+
+/* ===== 03 Classes — soft watercolour cards ===== */
+.classes { background: #fbfaf6; }
+.classes .col-label { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 16px; letter-spacing: .02em; color: #2f6fe0; }
+.classes .big { font-family: "Noto Serif TC", serif; font-weight: 200; letter-spacing: .06em; color: #1b1d24; }
+html[lang="en"] .classes .big { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+.classes .cards { gap: 22px; }
+.classes .card {
+  --a: #dfe9fb; --b: #f4f8ff; --d: #2f6fe0;
+  border: 0; color: #1b1d24; position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 26px 30px 24px 32px / 30px 24px 32px 26px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--a) 70%, var(--d) 14%), transparent 70%),
+    linear-gradient(160deg, var(--b) 0%, var(--a) 100%);
+  box-shadow: 0 18px 40px -26px rgba(20,30,60,.45), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.classes .card:hover { transform: translateY(-6px); box-shadow: 0 26px 46px -24px rgba(20,30,60,.5), inset 0 1px 0 rgba(255,255,255,.8); }
+.classes .card::after { /* soft paint bloom in the corner */
+  content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; z-index: -1;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%; background: var(--d); opacity: .12; filter: blur(6px);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.classes .card:hover::after { transform: scale(1.15) rotate(12deg); }
+.classes .card-tag { border: 0; background: rgba(255,255,255,.7); color: color-mix(in srgb, var(--d) 80%, #1b1d24); font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-weight: 400; font-size: 13px; letter-spacing: .1em; padding: 4px 14px; }
+.classes .card h3 { font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 25px; letter-spacing: .06em; }
+.classes .card p { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: 15px; line-height: 1.9; color: #3b3f4a; }
+.classes .card ul { border-top: 1px solid color-mix(in srgb, var(--d) 30%, transparent); font-size: 13px; color: #4a4e59; }
+.classes .card li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; border-radius: 50% 45% 55% 40%; background: var(--d); vertical-align: middle; }
+html[lang="en"] .classes .card h3 { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+html[lang="en"] .classes .card p, html[lang="en"] .classes .card-tag { font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: 0; }
+.classes .c-blue  { --a: #d6e6fb; --b: #f3f8ff; --d: #2f6fe0; }  /* drawing → sky blue  */
+.classes .c-sun   { --a: #fbe7b0; --b: #fffaf0; --d: #d99a00; }  /* watercolour → sunlit */
+.classes .c-white { --a: #f6d6c2; --b: #fff6ef; --d: #c0562f; }  /* oil → sienna        */
+.classes .c-coral { --a: #f9d3d6; --b: #fff5f3; --d: #e0607a; }  /* kids → rose         */
+.classes .c-black { --a: #e2d8f5; --b: #f8f5ff; --d: #6b4fc0; }  /* portfolio → lilac   */
