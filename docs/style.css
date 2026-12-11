@@ -344,3 +344,14 @@ html[lang="en"] .slot span { font-family: "Fraunces", Georgia, serif; font-style
 .week .note::before { content: "✦"; color: #e0a400; margin-right: 8px; font-size: 11px; }
 html[lang="en"] .week .note { font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: 0; }
 @media (max-width: 600px) { .week table { min-width: 520px; border-spacing: 6px; } .slot span { font-size: 14px; letter-spacing: .06em; height: 56px; } .week td { height: 56px; } }
+
+/* timetable: teacher name under each class */
+.slot span { flex-direction: column; gap: 3px; height: 72px; }
+.slot span::before { display: none; }
+.slot em { font-style: normal; display: flex; align-items: center; gap: 7px; }
+.slot em::before { content: ""; width: 9px; height: 9px; border-radius: 50% 45% 55% 40%; background: var(--d); flex: none; }
+.slot small { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: 12px; letter-spacing: .08em; color: #7a7e88; }
+html[lang="en"] .slot em { font-style: italic; }
+html[lang="en"] .slot small { font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: 0; }
+.week td { height: 72px; }
+@media (max-width: 600px) { .slot span { height: 64px; } .week td { height: 64px; } .slot small { font-size: 11px; letter-spacing: .02em; } }
