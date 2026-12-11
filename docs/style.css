@@ -302,3 +302,7 @@ html[lang="en"] .hero-tags i { font-size: 16px; color: #1b1d24; }
 .hero-tags li:nth-child(5) { --c: #fbe7a6; --d: #e0a400; --r: -1.2deg; }  /* sunny yellow */
 .hero-tags li:nth-child(6) { --c: #e6dcf6; --d: #7b55c7; --r: .8deg; }    /* lilac */
 @media (max-width: 600px) { .hero-tags b { font-size: 15px; } .hero-tags li { padding: 8px 14px 8px 27px; } }
+
+/* hero sizing: scale the characters with viewport height too, so they never sit on the tags */
+.hero-title { font-size: clamp(110px, min(23vw, 38vh), 380px); padding-bottom: .2em; }
+.hero-title span:nth-child(2) { top: .14em; }
