@@ -306,3 +306,41 @@ html[lang="en"] .hero-tags i { font-size: 16px; color: #1b1d24; }
 /* hero sizing: scale the characters with viewport height too, so they never sit on the tags */
 .hero-title { font-size: clamp(110px, min(23vw, 38vh), 380px); padding-bottom: .2em; }
 .hero-title span:nth-child(2) { top: .14em; }
+
+/* ===== 04 Timetable — quiet paper, painted swatches ===== */
+.week { background:
+    radial-gradient(60% 80% at 100% 0%, rgba(156,199,242,.28), transparent 70%),
+    radial-gradient(50% 70% at 0% 100%, rgba(245,195,48,.14), transparent 70%),
+    #f7f4ec; }
+.week .col-label { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 16px; letter-spacing: .02em; color: #2f6fe0; }
+.week .big { font-family: "Noto Serif TC", serif; font-weight: 200; letter-spacing: .08em; color: #1b1d24; margin-bottom: 36px; }
+html[lang="en"] .week .big { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+.week table { table-layout: fixed; border-collapse: separate; border-spacing: 8px; min-width: 600px; margin: 0 -8px; }
+.week th, .week td { border: 0; height: auto; padding: 0; }
+.week thead th { background: none; color: #1b1d24; font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 18px; padding: 4px 0 12px; border-bottom: 1px solid rgba(27,29,36,.25); }
+html[lang="en"] .week thead th { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 18px; }
+.week tbody th { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 17px; color: #6b6f7a; width: 80px; text-align: left; padding-left: 4px; }
+.week td { height: 64px; vertical-align: middle; position: relative; }
+.week td:empty::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1px; background: rgba(27,29,36,.18); transform: translateX(-50%); }
+.slot span {
+  --c: #cfe2fb; --d: #2f6fe0;
+  display: flex; align-items: center; justify-content: center; gap: 8px; height: 64px;
+  font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-weight: 400; font-size: 16px; letter-spacing: .12em; color: #1b1d24;
+  border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px;
+  background: radial-gradient(120% 140% at 15% 20%, rgba(255,255,255,.7), transparent 55%), var(--c);
+  box-shadow: 0 8px 18px -14px rgba(20,30,60,.5);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.slot span::before { content: ""; width: 9px; height: 9px; border-radius: 50% 45% 55% 40%; background: var(--d); flex: none; }
+.slot:hover span { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 12px 22px -12px rgba(20,30,60,.5); }
+html[lang="en"] .slot span { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: 0; font-size: 15px; }
+.t-draw  span { --c: #e9e4da; --d: #3a3a3a; }
+.t-water span { --c: #cfe2fb; --d: #2f6fe0; }
+.t-oil   span { --c: #f6d9c4; --d: #c0562f; }
+.t-acry  span { --c: #d8efe1; --d: #2e9a6a; }
+.t-kids  span { --c: #fbe7a6; --d: #e0a400; }
+.t-port  span { --c: #e6dcf6; --d: #7b55c7; }
+.week .note { margin-top: 22px; font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-size: 15px; letter-spacing: .08em; color: #5b5f6a; }
+.week .note::before { content: "✦"; color: #e0a400; margin-right: 8px; font-size: 11px; }
+html[lang="en"] .week .note { font-family: "Fraunces", Georgia, serif; font-style: italic; letter-spacing: 0; }
+@media (max-width: 600px) { .week table { min-width: 520px; border-spacing: 6px; } .slot span { font-size: 14px; letter-spacing: .06em; height: 56px; } .week td { height: 56px; } }
