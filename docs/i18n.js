@@ -21,13 +21,13 @@
     });
     root.lang = lang === "en" ? "en" : "zh-Hant";
     document.title = titles[lang];
-    try { localStorage.setItem("lang", lang); } catch (e) {}
+    try { localStorage.setItem("colorful_art-lang", lang); } catch (e) {}
     document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
   }
 
   const q = new URLSearchParams(location.search).get("lang");
   let saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  try { saved = localStorage.getItem("colorful_art-lang"); } catch (e) {}
   window.setLang = setLang;
   window.getLang = () => (root.lang === "en" ? "en" : "zh");
   setLang(q || saved || "zh");
