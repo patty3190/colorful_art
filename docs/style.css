@@ -262,3 +262,43 @@ html[lang="en"] .hero-zh { font-family: "Fraunces", Georgia, serif; font-style: 
   .hero-title { margin-bottom: .25em; }
   .hero-zh { font-size: 17px; letter-spacing: .1em; }
 }
+
+/* ===== "Book a Trial" — watercolour wash button ===== */
+.nav-cta {
+  position: relative; overflow: hidden; isolation: isolate;
+  font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-weight: 400; font-size: 15px; letter-spacing: .22em;
+  color: #fff; padding: 9px 20px 9px 22px; border-radius: 99px;
+  background: linear-gradient(120deg, #1f4fd8 0%, #3f74e6 48%, #6f9cf0 78%, #f2c14e 120%);
+  background-size: 160% 100%; background-position: 0 0;
+  box-shadow: 0 6px 18px -6px rgba(31,79,216,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: background-position .6s ease, box-shadow .3s, transform .3s;
+}
+.nav-cta::before { content: "✦"; font-size: 10px; margin-right: 7px; color: #ffe08a; display: inline-block; transition: transform .6s; }
+.nav-cta:hover { background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgba(31,79,216,.6), inset 0 1px 0 rgba(255,255,255,.4); }
+.nav-cta:hover::before { transform: rotate(180deg) scale(1.2); }
+html[lang="en"] .nav-cta { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 16px; letter-spacing: .01em; }
+
+/* ===== medium tags — painted swatches ===== */
+.hero-tags { gap: 14px 12px; padding: 34px 0; }
+.hero-tags li {
+  --c: #cfe2fb; --d: #1f4fd8;
+  display: inline-flex; align-items: baseline; gap: 8px;
+  border: 0; border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px;
+  padding: 9px 18px 9px 30px; position: relative;
+  background: radial-gradient(120% 140% at 15% 20%, rgba(255,255,255,.75), transparent 55%), var(--c);
+  box-shadow: 0 8px 20px -12px rgba(20,30,60,.45);
+  transform: rotate(var(--r, -1deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  backdrop-filter: none;
+}
+.hero-tags li::before { content: ""; position: absolute; left: 12px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50% 45% 55% 40%; background: var(--d); }
+.hero-tags li:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 14px 26px -12px rgba(20,30,60,.5); }
+.hero-tags b { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-weight: 400; font-size: 16px; letter-spacing: .12em; color: #1b1d24; }
+.hero-tags i { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: 13px; color: color-mix(in srgb, var(--d) 75%, #1b1d24); }
+html[lang="en"] .hero-tags i { font-size: 16px; color: #1b1d24; }
+.hero-tags li:nth-child(1) { --c: #e9e4da; --d: #3a3a3a; --r: -1.5deg; }  /* charcoal on paper */
+.hero-tags li:nth-child(2) { --c: #cfe2fb; --d: #2f6fe0; --r: 1deg; }     /* watercolour blue */
+.hero-tags li:nth-child(3) { --c: #f6d9c4; --d: #c0562f; --r: -.6deg; }   /* burnt sienna */
+.hero-tags li:nth-child(4) { --c: #d8efe1; --d: #2e9a6a; --r: 1.4deg; }   /* acrylic green */
+.hero-tags li:nth-child(5) { --c: #fbe7a6; --d: #e0a400; --r: -1.2deg; }  /* sunny yellow */
+.hero-tags li:nth-child(6) { --c: #e6dcf6; --d: #7b55c7; --r: .8deg; }    /* lilac */
+@media (max-width: 600px) { .hero-tags b { font-size: 15px; } .hero-tags li { padding: 8px 14px 8px 27px; } }
