@@ -246,3 +246,19 @@ html[lang="en"] .brand-text small { margin-top: 3px; }
   .brand-text b { font-size: 18px; }
   .brand-text small { font-size: 8px; letter-spacing: .28em; }
 }
+
+/* ===== hero typography: hairline serif + watercolour "after-rain" colour ===== */
+.hero-title { font-family: "Noto Serif TC", serif; font-weight: 200; letter-spacing: -.04em; line-height: .95; align-items: flex-start; }
+.hero-title span:first-child { color: #1b1d24; }
+.hero-title span:nth-child(2) {
+  position: relative; top: .22em; margin-left: -.06em;
+  background: linear-gradient(165deg, #1f4fd8 10%, #3a76e6 45%, #6e9fe0 62%, #e9b020 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-en { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.015em; }
+.hero-zh { font-family: "LXGW WenKai TC", "Noto Serif TC", serif; font-weight: 400; font-size: 19px; line-height: 2.05; letter-spacing: .14em; color: #2a2d36; }
+html[lang="en"] .hero-zh { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 18px; letter-spacing: 0; line-height: 1.7; }
+@media (max-width: 900px) {
+  .hero-title { margin-bottom: .25em; }
+  .hero-zh { font-size: 17px; letter-spacing: .1em; }
+}
